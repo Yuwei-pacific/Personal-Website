@@ -14,9 +14,8 @@ import {
   languageAlternates,
   localizedAbsoluteUrl,
 } from "@/lib/site-metadata";
-import { normalizeAboutData } from "@/lib/view-models/home";
-import { sanityFetch } from "@/sanity/fetch";
-import { RESUME_QUERY, SKILLS_QUERY } from "@/sanity/queries";
+
+import { fetchAboutData } from "./about-data";
 
 export const revalidate = 60;
 
@@ -66,22 +65,10 @@ export default async function AboutPage({
   if (!isLocale(rawLocale)) notFound();
 
   const dictionary = getDictionary(rawLocale);
-  // 同首页：不吞异常（见 page.tsx 的说明）。这里两个查询共用一次 await，
+  // 同首页：不吞异常（见 page.tsx 的说明）。两个查询共用一次 await，
   // 任一失败都会让整页走 error.tsx —— 这是刻意的，半空的 /about 比错误页更糟。
-  const [skillsResult, resumeResult] = await Promise.all([
-    sanityFetch({
-      query: SKILLS_QUERY,
-      params: { locale: rawLocale },
-    }),
-    sanityFetch({
-      query: RESUME_QUERY,
-      params: { locale: rawLocale },
-    }),
-  ]);
-  const skillCategories = skillsResult.data;
-  const resumeItems = resumeResult.data;
-
-  const aboutData = normalizeAboutData({ skillCategories, resumeItems });
+  // 取数和简历 PDF 共用（about-data.ts），两边永远是同一份内容。
+  const aboutData = await fetchAboutData(rawLocale);
 
   return (
     <>
@@ -89,7 +76,8 @@ export default async function AboutPage({
       <Navbar locale={rawLocale} dictionary={dictionary} />
       <AboutPageContent
         skillCategories={aboutData.skillCategories}
-        resumeItems={aboutData.resumeItems}
+        experiences={aboutData.experiences}
+        educations={aboutData.educations}
         locale={rawLocale}
         dictionary={dictionary}
       />

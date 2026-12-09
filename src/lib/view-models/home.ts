@@ -74,15 +74,27 @@ export function normalizeHomeWork(raw: HOME_WORK_QUERY_RESULT | null | undefined
   };
 }
 
+/**
+ * 关于页与简历 PDF 共用的内容。经历和教育在 CMS 里是同一种文档（type 区分），在这里拆开，
+ * 两边都直接拿拆好的两组，不各自再筛一遍；组内顺序就是 RESUME_QUERY 的顺序
+ */
+export type AboutData = {
+  skillCategories: SkillCategory[];
+  experiences: ResumeItem[];
+  educations: ResumeItem[];
+};
+
 export function normalizeAboutData({
   skillCategories,
   resumeItems,
 }: {
   skillCategories?: SKILLS_QUERY_RESULT;
   resumeItems?: RESUME_QUERY_RESULT;
-}) {
+}): AboutData {
+  const items = normalizeResumeItems(resumeItems);
   return {
     skillCategories: normalizeSkillCategories(skillCategories),
-    resumeItems: normalizeResumeItems(resumeItems),
+    experiences: items.filter((item) => item.type === "experience"),
+    educations: items.filter((item) => item.type === "education"),
   };
 }

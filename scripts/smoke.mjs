@@ -35,6 +35,17 @@ async function assertHtmlLocale(path, locale) {
   }
 }
 
+// 关于页的简历 PDF：两种语言都要是真的 PDF（类型对、以 %PDF 开头），并且是下载而不是在标签页里打开
+async function assertPdf(path) {
+  const response = await fetch(new URL(path, baseUrl), { redirect: "manual" });
+  const type = response.headers.get("content-type") ?? "";
+  const disposition = response.headers.get("content-disposition") ?? "";
+  const head = Buffer.from(await response.arrayBuffer()).subarray(0, 5).toString("latin1");
+  if (!response.ok || !type.startsWith("application/pdf") || head !== "%PDF-" || !disposition.startsWith("attachment")) {
+    throw new Error(`${path} should be a downloadable PDF; received ${response.status} ${type} ${disposition} ${JSON.stringify(head)}`);
+  }
+}
+
 async function getProjectPaths() {
   const response = await fetch(new URL("/sitemap.xml", baseUrl));
   if (!response.ok) return [];
@@ -59,6 +70,7 @@ await assertRedirect("/", "/en", { "Accept-Language": "" });
 await assertRedirect("/", "/it", { "Accept-Language": "en-US", Cookie: "locale=it" });
 await assertRedirect("/", "/en", { "Accept-Language": "it", Cookie: "locale=en" });
 await Promise.all([assertHtmlLocale("/it", "it"), assertHtmlLocale("/en", "en")]);
+await Promise.all([assertPdf("/it/about/cv.pdf"), assertPdf("/en/about/cv.pdf")]);
 
 const projectPaths = await getProjectPaths();
 await Promise.all(projectPaths.map(assertOk));

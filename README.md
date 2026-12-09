@@ -20,6 +20,7 @@ Personal-Website/
 ├─ src/
 │  ├─ app/
 │  │  ├─ (site)/[locale]/         # Localized public routes: /it and /en (own root layout)
+│  │  │  └─ about/cv.pdf/         #   CV PDF generated from the About data
 │  │  ├─ (studio)/studio/         # Embedded Sanity Studio (own root layout)
 │  │  ├─ api/revalidate/          # Sanity publish webhook → tag revalidation
 │  │  ├─ globals.css              # Design tokens + light/dark surface theming
@@ -111,6 +112,10 @@ Personal-Website/
 - **CMS is the only content source**: there is no in-repo fallback copy. When a
   query returns nothing, render an empty state rather than shipping duplicate
   content that can silently drift from Sanity.
+- **CV PDF**: the "CV" row of the About facts table links to `/[locale]/about/cv.pdf`,
+  generated on the server with `@react-pdf/renderer` from the same data the page
+  renders (Sanity `education` / `skillCategory` documents, `dictionary.about`,
+  `site-metadata.ts`). Edit those to update the CV; nothing else to maintain.
 - **Owned interactive components**: `components/layout/staggered-menu.tsx` is a
   React Bits adaptation that now owns core site behavior, so its prop contract
   lives in TSX source rather than a handwritten `.d.ts` file. The project gallery

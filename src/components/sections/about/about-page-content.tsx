@@ -28,11 +28,13 @@ import type { ResumeItem, SkillCategory } from "@/lib/view-models/types";
 
 import { infoListClassName, infoRowFocusClassName } from "./info-list";
 import { PortraitDrop } from "./portrait-drop";
+import { CvDownloadRow } from "./cv-download";
 import { ResumeList } from "./resume-list";
 
 type AboutPageContentProps = {
-  skillCategories?: SkillCategory[];
-  resumeItems?: ResumeItem[];
+  skillCategories: SkillCategory[];
+  experiences: ResumeItem[];
+  educations: ResumeItem[];
   locale: Locale;
   dictionary: Dictionary;
 };
@@ -55,17 +57,15 @@ function Block({ title, count, children }: { title: string; count: number; child
 }
 
 export function AboutPageContent({
-  skillCategories,
-  resumeItems,
+  skillCategories: categories,
+  experiences,
+  educations,
   locale,
   dictionary,
 }: AboutPageContentProps) {
   const about = dictionary.about;
-  // 分离 Education 和 Experience 数据
-  const educations = resumeItems?.filter((item) => item.type === "education") || [];
-  const experiences = resumeItems?.filter((item) => item.type === "experience") || [];
+  // 经历和教育已在 normalizeAboutData 里拆好（简历 PDF 用同一份）。
   // 内容来源只有 CMS：无数据时显示空状态，不再回退到仓库里的副本
-  const categories = skillCategories ?? [];
 
   return (
     <main id="main-content" className="relative z-10 w-full bg-background">
@@ -123,17 +123,21 @@ export function AboutPageContent({
                   {about.intro.body}
                 </p>
               </div>
-              <MetaList tone="light" className="self-start lg:col-span-4">
-                <MetaItem tone="light" label={about.roleLabel}>{SITE_ROLE}</MetaItem>
-                <MetaItem tone="light" label={about.locationLabel}>{SITE_LOCATIONS[locale]}</MetaItem>
-                <MetaItem tone="light" label={about.languagesLabel}>
-                  <span className="flex flex-col gap-0.5">
-                    {about.languages.map((lang) => (
-                      <span key={lang}>{lang}</span>
-                    ))}
-                  </span>
-                </MetaItem>
-              </MetaList>
+              <div className="self-start lg:col-span-4">
+                <MetaList tone="light">
+                  <MetaItem tone="light" label={about.roleLabel}>{SITE_ROLE}</MetaItem>
+                  <MetaItem tone="light" label={about.locationLabel}>{SITE_LOCATIONS[locale]}</MetaItem>
+                  <MetaItem tone="light" label={about.languagesLabel}>
+                    <span className="flex flex-col gap-0.5">
+                      {about.languages.map((lang) => (
+                        <span key={lang}>{lang}</span>
+                      ))}
+                    </span>
+                  </MetaItem>
+                  {/* 第四行：简历 PDF。它就是这张表连同下面履历的完整版，所以放进表里，不另挂一个按钮 */}
+                  <CvDownloadRow locale={locale} />
+                </MetaList>
+              </div>
             </div>
           </div>
         </div>

@@ -18,15 +18,9 @@ import {
 } from "@/lib/site-metadata";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { MARK_ASPECT, MARK_BAR } from "@/components/ui/ink/ink-tables";
+import { FOOTER_LINE, MARK_ASPECT, MARK_BAR } from "@/components/ui/ink/ink-tables";
 import { Mark } from "@/components/ui/mark";
 import { localizedPath } from "@/i18n/routing";
-
-// 页脚那道线（viewBox 1000 × 100，中线 y = 50，高度 = 标志顶上那一横的粗细）：
-// 左端是笔尖，大半段是略有起伏的细墨（约为那一横的八分之一），最后五分之一渐粗到整个高度、接进那一横。
-// 手画的固定路径，不是算出来的（手册 08）
-const FOOTER_LINE =
-  "M0 50C60 46 150 45 260 47C380 49 470 44 590 45C680 46 750 47 800 45C860 42 915 28 955 12C975 4 990 1 1000 0L1000 100C990 99 975 96 955 89C915 75 860 60 800 57C750 55 680 57 590 56C470 55 380 60 260 58C150 56 60 55 0 50Z";
 
 const footerLinkClassName =
   "group flex w-fit items-center gap-2 text-small text-design-dark-text-secondary transition-colors duration-base hover:text-design-dark-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-design-dark-text-primary focus-visible:ring-offset-4 focus-visible:ring-offset-design-dark-bg";
