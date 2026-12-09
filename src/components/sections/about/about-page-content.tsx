@@ -20,17 +20,15 @@ import { InkRule } from "@/components/ui/ink-rule";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { StaggerReveal } from "@/components/ui/stagger-reveal";
 import { StressedText } from "@/components/ui/stress";
-import { textLink } from "@/components/ui/text-link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { RESUME_PATH, getResumeCopy } from "@/i18n/resume";
-import { localizedPath } from "@/i18n/routing";
 import { SITE_LOCATIONS, SITE_ROLE } from "@/lib/site-metadata";
 import { cn } from "@/lib/utils";
 import type { ResumeItem, SkillCategory } from "@/lib/view-models/types";
 
 import { infoListClassName, infoRowFocusClassName } from "./info-list";
 import { PortraitDrop } from "./portrait-drop";
+import { CvDownloadRow } from "./cv-download";
 import { ResumeList } from "./resume-list";
 
 type AboutPageContentProps = {
@@ -66,7 +64,6 @@ export function AboutPageContent({
   dictionary,
 }: AboutPageContentProps) {
   const about = dictionary.about;
-  const resume = getResumeCopy(locale);
   // 经历和教育已在 normalizeAboutData 里拆好（简历 PDF 用同一份）。
   // 内容来源只有 CMS：无数据时显示空状态，不再回退到仓库里的副本
 
@@ -137,19 +134,9 @@ export function AboutPageContent({
                       ))}
                     </span>
                   </MetaItem>
+                  {/* 第四行：简历 PDF。它就是这张表连同下面履历的完整版，所以放进表里，不另挂一个按钮 */}
+                  <CvDownloadRow locale={locale} />
                 </MetaList>
-                {/* 简历 PDF：挂在资料表下面 —— 它就是这张表连同下面履历的完整版。
-                    由 cv.pdf 路由从这一页的同一份数据生成，改了 Studio 里的履历它跟着变。
-                    普通 <a>，不用 next/link：目标是文件，不该被客户端路由接走或预取 */}
-                <a
-                  href={localizedPath(locale, RESUME_PATH)}
-                  download={resume.fileName}
-                  type="application/pdf"
-                  className={textLink("md", "mt-8 gap-2")}
-                >
-                  {resume.download}
-                  <span aria-hidden="true">↓</span>
-                </a>
               </div>
             </div>
           </div>

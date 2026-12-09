@@ -215,7 +215,10 @@ content from column 4.
   column 4: `h1` and statement) and two horizontals (row top; one ink rule from which the statement and the
   facts table hang). The portrait's ink pool is normalised to fill its box, so aligning the box aligns the
   ink. Two columns from `md`. The origin story (墨分五色) is not told on any site page.
-  Under the facts table, a "Download CV" link (plain `<a download>`) points to `/[locale]/about/cv.pdf`, a route
+  The facts table's last row, "CV" (`about/cv-download.tsx`), is a plain `<a download>` to `/[locale]/about/cv.pdf`:
+  "Download" with the straight Coral link line, then the file's format and language (the page's own locale, so it
+  cannot go stale; no page count — that would mean rendering the PDF on every page build), and a download arrow at
+  the row's right end that drops onto its base line on hover and focus. The PDF is a route
   handler that renders the CV with `@react-pdf/renderer` on the server from the page's own sources:
   `about/about-data.ts` (the same two Sanity queries) + `dictionary.about` + `site-metadata.ts`, assembled by
   `lib/view-models/resume.ts` and laid out in `cv.pdf/resume-document.tsx`. There is no hand-kept PDF: to change

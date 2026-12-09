@@ -112,7 +112,7 @@ Personal-Website/
 - **CMS is the only content source**: there is no in-repo fallback copy. When a
   query returns nothing, render an empty state rather than shipping duplicate
   content that can silently drift from Sanity.
-- **CV PDF**: the About page's "Download CV" link serves `/[locale]/about/cv.pdf`,
+- **CV PDF**: the "CV" row of the About facts table links to `/[locale]/about/cv.pdf`,
   generated on the server with `@react-pdf/renderer` from the same data the page
   renders (Sanity `education` / `skillCategory` documents, `dictionary.about`,
   `site-metadata.ts`). Edit those to update the CV; nothing else to maintain.

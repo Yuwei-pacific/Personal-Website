@@ -67,6 +67,12 @@ do not describe the current design here — that is the brand manual and `CLAUDE
 - **Cut-out portrait standing on a rule with ink around the silhouette**: lost the comparison with the pool.
 - **An ink drop that opened on scroll**: a second bloom on the screen.
 - **Photo visible until the canvas is ready**: flashed the plain photo on every reload.
+- **"Download CV" as a large text link under the facts table**: hung on no line of the grid, and its thick Coral
+  underline competed with the one stressed word in the headline. Now a row of the table.
+- **CV as a paper thumbnail (a miniature first page) beside the table**: a second picture next to the portrait,
+  a card on a page that has none, and a drawn copy of the PDF that would drift from the real file.
+- **CV link with a hand-drawn Coral underline and drawn arrow**: links get a straight line (手册 08), and it made a
+  second hand-drawn Coral line on the screen.
 
 ## Project page
 
