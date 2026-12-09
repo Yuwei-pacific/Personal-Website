@@ -141,3 +141,39 @@ export type SkillCategory = {
   order: number | null;
   skills: string[];
 };
+
+/** 简历 PDF 里的一段文字：strong 的那一截用墨色、其余用次一级的灰（只有 Regular 一个字重，手册 06） */
+export type ResumeSpan = { text: string; strong: boolean };
+
+/** 条目下面的一行说明：CMS 里的 Portable Text 摊平成「列表项 / 段落」 */
+export type ResumeDetail = { kind: "bullet" | "paragraph"; spans: ResumeSpan[] };
+
+export type ResumeEntry = {
+  title: string;
+  subtitle: string;
+  period: string;
+  location: string;
+  details: ResumeDetail[];
+};
+
+export type ResumeLink = { label: string; href: string };
+
+/** 简历 PDF 的全部内容：每一项都来自关于页的同一个出处（Sanity、字典、site-metadata），这里不新增事实 */
+export type ResumeDocumentData = {
+  lang: string;
+  documentTitle: string;
+  name: string;
+  role: string;
+  location: string;
+  /** 邮箱、网站：都是站上已经公开的 */
+  contacts: ResumeLink[];
+  /** 社交账号：site-metadata 的 SOCIAL_LINKS，和页脚、菜单同一份 */
+  profiles: ResumeLink[];
+  profile: { title: string; body: string };
+  experience: { title: string; entries: ResumeEntry[] };
+  education: { title: string; entries: ResumeEntry[] };
+  capabilities: { title: string; rows: { title: string; items: string[] }[] };
+  languages: { title: string; items: string[] };
+  /** 页脚：最新版本在哪（关于页的完整地址） */
+  footer: { label: string; href: string; display: string };
+};

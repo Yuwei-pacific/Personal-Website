@@ -20,8 +20,11 @@ import { InkRule } from "@/components/ui/ink-rule";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { StaggerReveal } from "@/components/ui/stagger-reveal";
 import { StressedText } from "@/components/ui/stress";
+import { textLink } from "@/components/ui/text-link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { RESUME_PATH, getResumeCopy } from "@/i18n/resume";
+import { localizedPath } from "@/i18n/routing";
 import { SITE_LOCATIONS, SITE_ROLE } from "@/lib/site-metadata";
 import { cn } from "@/lib/utils";
 import type { ResumeItem, SkillCategory } from "@/lib/view-models/types";
@@ -31,8 +34,9 @@ import { PortraitDrop } from "./portrait-drop";
 import { ResumeList } from "./resume-list";
 
 type AboutPageContentProps = {
-  skillCategories?: SkillCategory[];
-  resumeItems?: ResumeItem[];
+  skillCategories: SkillCategory[];
+  experiences: ResumeItem[];
+  educations: ResumeItem[];
   locale: Locale;
   dictionary: Dictionary;
 };
@@ -55,17 +59,16 @@ function Block({ title, count, children }: { title: string; count: number; child
 }
 
 export function AboutPageContent({
-  skillCategories,
-  resumeItems,
+  skillCategories: categories,
+  experiences,
+  educations,
   locale,
   dictionary,
 }: AboutPageContentProps) {
   const about = dictionary.about;
-  // 分离 Education 和 Experience 数据
-  const educations = resumeItems?.filter((item) => item.type === "education") || [];
-  const experiences = resumeItems?.filter((item) => item.type === "experience") || [];
+  const resume = getResumeCopy(locale);
+  // 经历和教育已在 normalizeAboutData 里拆好（简历 PDF 用同一份）。
   // 内容来源只有 CMS：无数据时显示空状态，不再回退到仓库里的副本
-  const categories = skillCategories ?? [];
 
   return (
     <main id="main-content" className="relative z-10 w-full bg-background">
@@ -123,17 +126,31 @@ export function AboutPageContent({
                   {about.intro.body}
                 </p>
               </div>
-              <MetaList tone="light" className="self-start lg:col-span-4">
-                <MetaItem tone="light" label={about.roleLabel}>{SITE_ROLE}</MetaItem>
-                <MetaItem tone="light" label={about.locationLabel}>{SITE_LOCATIONS[locale]}</MetaItem>
-                <MetaItem tone="light" label={about.languagesLabel}>
-                  <span className="flex flex-col gap-0.5">
-                    {about.languages.map((lang) => (
-                      <span key={lang}>{lang}</span>
-                    ))}
-                  </span>
-                </MetaItem>
-              </MetaList>
+              <div className="self-start lg:col-span-4">
+                <MetaList tone="light">
+                  <MetaItem tone="light" label={about.roleLabel}>{SITE_ROLE}</MetaItem>
+                  <MetaItem tone="light" label={about.locationLabel}>{SITE_LOCATIONS[locale]}</MetaItem>
+                  <MetaItem tone="light" label={about.languagesLabel}>
+                    <span className="flex flex-col gap-0.5">
+                      {about.languages.map((lang) => (
+                        <span key={lang}>{lang}</span>
+                      ))}
+                    </span>
+                  </MetaItem>
+                </MetaList>
+                {/* 简历 PDF：挂在资料表下面 —— 它就是这张表连同下面履历的完整版。
+                    由 cv.pdf 路由从这一页的同一份数据生成，改了 Studio 里的履历它跟着变。
+                    普通 <a>，不用 next/link：目标是文件，不该被客户端路由接走或预取 */}
+                <a
+                  href={localizedPath(locale, RESUME_PATH)}
+                  download={resume.fileName}
+                  type="application/pdf"
+                  className={textLink("md", "mt-8 gap-2")}
+                >
+                  {resume.download}
+                  <span aria-hidden="true">↓</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>

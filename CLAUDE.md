@@ -215,6 +215,14 @@ content from column 4.
   column 4: `h1` and statement) and two horizontals (row top; one ink rule from which the statement and the
   facts table hang). The portrait's ink pool is normalised to fill its box, so aligning the box aligns the
   ink. Two columns from `md`. The origin story (墨分五色) is not told on any site page.
+  Under the facts table, a "Download CV" link (plain `<a download>`) points to `/[locale]/about/cv.pdf`, a route
+  handler that renders the CV with `@react-pdf/renderer` on the server from the page's own sources:
+  `about/about-data.ts` (the same two Sanity queries) + `dictionary.about` + `site-metadata.ts`, assembled by
+  `lib/view-models/resume.ts` and laid out in `cv.pdf/resume-document.tsx`. There is no hand-kept PDF: to change
+  the CV, change those sources. It is prerendered per locale and revalidates like the page (60 s + the
+  `SANITY_CACHE_TAG` webhook). Only its labels live in `src/i18n/resume.ts`, kept out of `dictionaries.ts`.
+  Two @react-pdf 4.9 quirks are noted in `resume-document.tsx`: a `lineHeight` that reaches the page-number `<Text>`
+  hides it, and a unitless `lineHeight` without its own `fontSize` multiplies the default 18 pt.
 - **Project** (`components/projects/`): title with a "type — year" kicker → cover → summary (7 columns) and
   facts (4 columns) → chapters → credits → gallery → next project. The cover is the whole original image at
   its natural ratio, never cropped or put in ink.
