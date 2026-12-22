@@ -4,6 +4,8 @@ Portfolio website of Yuwei Li — built with Next.js, TypeScript, Tailwind CSS, 
 
 Live at [yuweidesign.com](https://www.yuweidesign.com).
 
+[Ink holds five colors ↗](https://www.yuweidesign.com/en/projects/ink-holds-five-colors) tells the story behind the visual identity, from the six circles used to draw 雨 (rain) to the interactive ink rendered in WebGL.
+
 ## Tech Stack
 
 - **Next.js 16** (App Router, ISR) + **React 19**
