@@ -14,11 +14,10 @@ const titleOf = (box: HTMLElement) => box.parentElement?.querySelector('[data-in
 // 标题里每个词的遮罩层（span[aria-hidden]）。量遮罩而不是词本身：入场动画里词在遮罩下方，位置会变
 const wordMasks = (title: Element | null) => (title ? [...title.querySelectorAll('span[aria-hidden="true"]')] : []);
 
-// 词尾的标点不圈进去（意大利语是「disegno,」）：遮罩量到的是整个词连标点，
+// 词尾的标点不圈进去（英语是「move.」）：遮罩量到的是整个词连标点，
 // 这里按字宽的比例把标点那一截从右边去掉。用 canvas 量比例，不受入场动画里位移和旋转的影响
-function inkedWidth(mask: Element, width: number) {
+function inkedWidth(mask: Element, width: number, bare: string) {
   const text = mask.textContent ?? "";
-  const bare = text.replace(/[,.;:!?]+$/, "");
   if (!bare || bare === text) return width;
   const ctx = document.createElement("canvas").getContext("2d");
   if (!ctx) return width;
@@ -31,12 +30,12 @@ function buildAbout(_width: number, _height: number, box: HTMLElement): InkSpec 
   const boxRect = box.getBoundingClientRect();
   const title = titleOf(box);
   const masks = wordMasks(title);
-  // 要圈的词：标题容器上的 data-ink-word 是词的序号
-  const mask = masks[Number(title?.getAttribute("data-ink-word") ?? NaN)];
+  const target = title?.getAttribute("data-ink-word");
+  const mask = masks.find((item) => item.textContent?.replace(/[,.;:!?]+$/, "") === target);
   const r = mask?.getBoundingClientRect();
   const word =
-    r && mask
-      ? { x: r.left - boxRect.left, y: r.top - boxRect.top, width: inkedWidth(mask, r.width), height: r.height }
+    r && mask && target
+      ? { x: r.left - boxRect.left, y: r.top - boxRect.top, width: inkedWidth(mask, r.width, target), height: r.height }
       : null;
   const titleBottom = Math.max(0, ...masks.map((m) => m.getBoundingClientRect().bottom));
   const stroke = aboutCircle(word, r ? r.bottom > titleBottom - 4 : true);

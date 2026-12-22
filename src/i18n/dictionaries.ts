@@ -31,7 +31,7 @@ type Dictionary = {
       basedIn: string;
       /** 口号拆成四段：before + 化开的 accent + after 是第一行，end 是第二行 */
       slogan: { before: string; accent: string; after: string; end: string };
-      /** 身份段：lead 用墨色（谁、做什么、现在在哪），rest 用淡墨（给谁做） */
+      /** 身份段：lead 用墨色（身份和所在地），rest 用淡墨（目前的工作） */
       identity: { lead: string; rest: string };
       cta: string;
       /** 接外部项目：首屏联系方式旁边和页脚各说一次 */
@@ -39,6 +39,8 @@ type Dictionary = {
     };
     aboutPreview: {
       title: string;
+      /** 标题里手绘圈标出的词，不含词尾标点 */
+      circledWord: string;
       body: string;
       cta: string;
     };
@@ -58,8 +60,8 @@ type Dictionary = {
     languagesLabel: string;
     languages: string[];
     /**
-     * 第一屏的两层文字：intro.lead 是大标题（我是谁、从哪来）；intro.body 是现状（在哪工作、接项目、在读什么）。
-     * intro.body 不重复首页那句「先设计、再自己做出来」（首屏和首页 About 已经各说过一次）。
+     * 第一屏的两层文字：intro.lead 是大标题（我是谁、从哪来）；intro.body 是简介（工作、接项目、教育背景）。
+     * intro.body 也用于简历，独立阅读时应能看懂。
      * 出处「墨分五色」不在这页讲了（用户 2026-11-16）：留给将来的视觉识别案例，文案在品牌手册 10 里
      */
     /** leadStress：大标题里用手画线划出来的那个词（手册 06：一个标题最多一个） */
@@ -150,18 +152,19 @@ const dictionaries: Record<Locale, Dictionary> = {
     home: {
       hero: {
         basedIn: "Lavoro da Milano con clienti internazionali",
-        slogan: { before: "Dare ", accent: "colore", after: "", end: "all’ordinario." },
+        slogan: { before: "", accent: "Design", after: ", perlopiù", end: "su schermo." },
         identity: {
-          lead: "Yuwei Li è communication designer e frontend developer a Milano, oggi a POLI.design.",
-          rest: " Identità visive, interfacce e siti web per studi creativi e organizzazioni orientate al design.",
+          lead: "Sono Yuwei Li, communication designer e frontend developer a Milano.",
+          rest: " Attualmente mi occupo di UX a POLI.design.",
         },
         cta: "Parliamone →",
         availability: "Disponibile per progetti freelance",
       },
       aboutPreview: {
-        title: "Lo disegno, poi lo costruisco.",
+        title: "Mi piace far muovere le cose.",
+        circledWord: "muovere",
         body:
-          "La maggior parte dei miei progetti passa dal primo frame in Figma al sito online restando nelle stesse mani. Tra il design e il codice non si perde niente.",
+          "A volte è una piccola interazione. A volte è un intero sito web. Ogni tanto, è solo una linea d’inchiostro.",
         cta: "Scopri di più →",
       },
       projects: {
@@ -178,12 +181,11 @@ const dictionaries: Record<Locale, Dictionary> = {
       languagesLabel: "Lingue",
       languages: ["Cinese — madrelingua", "Inglese — B2", "Italiano — B2"],
       // 意大利语文案是草稿，上线前请母语者过一遍（品牌手册 10）。
-      // 句子特意写成不带性别变化的（没有 arrivato / arrivata 这类过去分词）
       intro: {
-        lead: "Sono Yuwei Li. Dalla Cina a Firenze per dipingere, poi a Milano per progettare.",
-        leadStress: "dipingere",
+        lead: "Sono Yuwei Li. Vengo dalla Cina e vivo a Milano.",
+        leadStress: "Milano",
         body:
-          "Oggi lavoro come UX designer a POLI.design e seguo progetti freelance di communication design e sviluppo frontend. Sto completando la laurea magistrale in Communication Design al Politecnico di Milano.",
+          "Lavoro come UX designer a POLI.design. Come freelance progetto identità visive e sviluppo siti web. Ho conseguito la laurea magistrale in Communication Design al Politecnico di Milano.",
       },
       education: "Formazione",
       experience: "Esperienza",
@@ -236,7 +238,7 @@ const dictionaries: Record<Locale, Dictionary> = {
     metadata: {
       siteTitle: "Yuwei Li | Communication Designer e Frontend Developer",
       siteDescription:
-        "Communication Designer & Frontend Developer con base a Milano. Progetto identità visive, interfacce digitali e siti web su misura per studi e organizzazioni.",
+        "Sono Yuwei Li, communication designer e frontend developer a Milano. Mi occupo di UX a POLI.design. Qui trovi i miei progetti di grafica, interazione e sviluppo web.",
       keywords: [
         "Yuwei Li",
         "portfolio design Milano",
@@ -247,7 +249,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       ],
       aboutTitle: "Chi sono",
       aboutDescription:
-        "Portfolio di Yuwei Li, Communication Designer & Frontend Developer a Milano: identità visive, interfacce digitali e siti web su misura.",
+        "Il mio lavoro come UX designer a POLI.design, i progetti freelance, la mia formazione e le competenze in design della comunicazione e sviluppo frontend.",
       projectNotFound: "Progetto non trovato",
     },
   },
@@ -280,18 +282,19 @@ const dictionaries: Record<Locale, Dictionary> = {
     home: {
       hero: {
         basedIn: "Based in Milan, working with international clients",
-        slogan: { before: "Bring ", accent: "color", after: " to the", end: "ordinary." },
+        slogan: { before: "", accent: "Design", after: ", mostly", end: "for screens." },
         identity: {
-          lead: "Yuwei Li is a communication designer and frontend developer in Milan, currently at POLI.design.",
-          rest: " Visual identities, interfaces and websites for creative studios and design-led organisations.",
+          lead: "I’m Yuwei Li, a communication designer and frontend developer based in Milan.",
+          rest: " Currently working in UX at POLI.design.",
         },
         cta: "Get in touch →",
-        availability: "Available for freelance",
+        availability: "Available for freelance work",
       },
       aboutPreview: {
-        title: "I design it, then I build it.",
+        title: "I like making things move.",
+        circledWord: "move",
         body:
-          "Most of my projects go from the first Figma frame to the live site in the same hands. Nothing gets lost between the design and the code.",
+          "Sometimes it’s a small interaction. Sometimes it’s an entire website. Occasionally, it’s just a line of ink.",
         cta: "More about me →",
       },
       projects: {
@@ -308,10 +311,10 @@ const dictionaries: Record<Locale, Dictionary> = {
       languagesLabel: "Languages",
       languages: ["Chinese — native", "English — B2", "Italian — B2"],
       intro: {
-        lead: "I’m Yuwei Li. I came from China to Florence to paint, then moved to Milan to design.",
-        leadStress: "paint",
+        lead: "I’m Yuwei Li. I’m from China and I live in Milan.",
+        leadStress: "Milan",
         body:
-          "Today I work as a UX designer at POLI.design and take on freelance projects in communication design and frontend development. I’m completing an MSc in Communication Design at Politecnico di Milano.",
+          "I work as a UX designer at POLI.design. I also design visual identities and build websites for freelance clients. I hold an MSc in Communication Design from Politecnico di Milano.",
       },
       education: "Education",
       experience: "Experience",
@@ -364,7 +367,7 @@ const dictionaries: Record<Locale, Dictionary> = {
     metadata: {
       siteTitle: "Yuwei Li | Communication Designer & Frontend Developer",
       siteDescription:
-        "Milan-based Communication Designer & Frontend Developer creating visual identities, digital interfaces and custom websites for studios and organisations.",
+        "I’m Yuwei Li, a communication designer and frontend developer based in Milan. I work in UX at POLI.design. Explore my websites, interfaces and visual identities.",
       keywords: [
         "Yuwei Li",
         "portfolio",
@@ -376,7 +379,7 @@ const dictionaries: Record<Locale, Dictionary> = {
       ],
       aboutTitle: "About",
       aboutDescription:
-        "Meet Yuwei Li, a Milan-based Communication Designer and Frontend Developer working across visual identity, digital interfaces and custom websites.",
+        "Read about my work as a UX designer at POLI.design, my freelance projects, and my background in communication design and frontend development.",
       projectNotFound: "Project not found",
     },
   },

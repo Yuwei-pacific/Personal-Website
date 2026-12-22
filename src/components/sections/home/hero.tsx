@@ -1,16 +1,15 @@
 // 首页首屏：口号 + 流进标志的墨线 + 身份段，右侧是化开的雨标志（品牌手册 11）。
 //
 //   ┌──────────────────────────────────────────────┐
-//   │ Bring color to the                           │  口号：Fraunces，color 化开，ordinary 斜体
-//   │ ordinary.                                    │
+//   │ Design, mostly                               │  标题：Fraunces，Design 化开，第二行斜体
+//   │ for screens.                                 │
 //   │━━━━━━━━━━━━━━━━━━━━━━━━━━━━▄▄▄████████████▄  │  墨线：从页面左缘流进顶上那一横的左端，
-//   │ Yuwei Li is a communication …  ▄█▀▀ █ ▀▀█▄   │        像同一笔写出来的
+//   │ I’m Yuwei Li, a communication …▄█▀▀ █ ▀▀█▄   │        像同一笔写出来的
 //   │ Get in touch →                 █ ◜◝ █ ◜◝ █   │  身份段：前半句墨色、后半句淡墨
 //   │                                █    █    █   │  标志挂在线下面
 //   └──────────────────────────────────────────────┘
 //
-// 一屏里有三处化开（标志、墨线、color 一词），是品牌手册「一个画面只化开一处」的唯一例外：
-// 三者是同一滴墨 —— 墨线把它们连起来，color 是这句话里被染到的那个词。
+// 一屏里有三处化开（标志、墨线、Design 一词），是品牌手册「一个画面只化开一处」的唯一例外。
 //
 // 整屏挂在一条横线上：墨线。口号坐在线上面，身份段和标志挂在线下面 —— 标志顶上那一横就是这条线的尽头，
 // 所以标志的位置由线定，不再自己垂直居中（旧标志 L·i 是线流进半腰的斜竖）。
@@ -19,7 +18,7 @@
 // 和 InkLineSlot（墨线所在的那一行）。
 //
 // 入场（不减弱动画时）：水落在标志上，漫开时顺着墨线往左流出去（HeroInk 自带的显影），
-// color 一词同样显影；口号先浮现，最后是身份段和联系方式。
+// Design 一词同样显影；口号先浮现，最后是身份段和联系方式。
 "use client";
 
 import { useRef, useState, type CSSProperties } from "react";
@@ -107,16 +106,13 @@ export function Hero({ dictionary }: { dictionary: Dictionary }) {
         </div>
         {/* lg 起：口号的底贴在墨线那一行上面。这一层的高度 = 墨线以上的全部 */}
         <div className="lg:flex lg:h-[calc(var(--line-y)-var(--line-row)/2)] lg:flex-col lg:justify-end">
-          <h1 className="hero-slogan max-w-[12ch] font-display text-[clamp(2.75rem,min(7.3vw,11.7svh),8rem)] leading-[0.98] tracking-display text-design-light-text-primary">
+          <h1 className="hero-slogan font-display text-[clamp(2.125rem,10.7vw,2.75rem)] leading-[0.98] tracking-display text-design-light-text-primary sm:text-[clamp(2.75rem,min(7.3vw,11.7svh),8rem)]">
             {before}
             {/* 化开的词按行内元素排进句子，基线对齐；视觉上是画布，读屏读这份真实文字 */}
             <span className="sr-only">{accent}</span>
-            <InkWord word={accent} className="ml-[0.04em] inline-block h-[1.02em] w-auto align-[-0.06em]" />
+            <InkWord word={accent} className="inline-block h-[1.02em] w-auto align-[-0.06em]" />
             {after}
-            {/* 第二行从 end 起；手机上一行放不下「Bring color to the」，强制换行会让 the 单独成行，
-                所以窄屏不强制，让句子自然折成两行。
-                斜体只给这一个词（手册 06）：口号里的 ordinary / ordinario */}
-            <br className="hidden sm:inline" /> <em className="italic">{end}</em>
+            <br /> <em className="italic">{end}</em>
           </h1>
         </div>
 
