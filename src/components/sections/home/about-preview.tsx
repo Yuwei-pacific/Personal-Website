@@ -28,9 +28,8 @@ export function AboutPreview({
           这里不放人像（用户 2026-11-16 的决定）：照片只在 About 页出现一次；首页上代表「人」的是
           Work 里的线稿。之前居中限宽、正文压在人像上的版本，夹在两个贴页边的区块之间像另一套版式 */}
       <div className="px-edge pb-section pt-16 sm:px-edge-sm sm:pt-section-sm">
-        {/* data-ink：about-ink.tsx 按它量标题里的词。
-            data-ink-word：圈起来的那个词的序号 —— 两种语言都是第 2 个词（disegno / design） */}
-        <div data-ink="about-title" data-ink-word="1">
+        {/* 两种语言的动词位置不同，按字典里的词定位手绘圈。 */}
+        <div data-ink="about-title" data-ink-word={content.circledWord}>
           <MaskedTextHeading
             text={content.title}
             className="text-balance font-display text-display-sm leading-[1.1] tracking-display text-design-light-text-primary lg:text-[clamp(3.75rem,7vw,8rem)] lg:leading-[1.02]"
