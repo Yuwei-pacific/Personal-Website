@@ -40,7 +40,8 @@ export const SITE_ADDRESS_LOCALITY: Record<Locale, string> = {
 export const SITE_COUNTRY_CODE = "IT";
 
 /** X 账号：twitter:creator 与 sameAs 共用同一份，避免再次写错 */
-export const SITE_TWITTER_HANDLE = "@Li_Yuwei_";
+const X_USERNAME = "yuwei281";
+export const SITE_TWITTER_HANDLE = `@${X_USERNAME}`;
 
 export const OPEN_GRAPH_LOCALES: Record<Locale, string> = {
   it: "it_IT",
@@ -50,7 +51,7 @@ export const OPEN_GRAPH_LOCALES: Record<Locale, string> = {
 export const SOCIAL_LINKS = [
   { label: "GitHub", href: "https://github.com/Yuwei-pacific" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/yuwei081/" },
-  { label: "X", href: "https://x.com/Li_Yuwei_" },
+  { label: "X", href: `https://x.com/${X_USERNAME}` },
 ] as const;
 
 /** 相对路径 → 绝对 URL（sitemap、canonical、JSON-LD 用） */
